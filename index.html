@@ -4,96 +4,189 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amanah Wasiyyah</title>
-<meta name="description" content="Write your will once. Check in every 90 days. If you stop answering, Amanah emails it to the people you chose.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Write your will once. Amanah checks in with you every 90 days and emails it to the people you chose if you stop answering.">
+<meta name="theme-color" content="#0F5B4A">
+<meta property="og:title" content="Amanah">
+<meta property="og:description" content="Write your will once. We check in every 90 days and deliver it if you stop answering.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Caslon+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-public">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<!-- Icon sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3-5.5 6-5.5s5.2 2 6 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.6.8 2.6 2.6 3 5.2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.8 3.6M6.4 6.9C3.9 8.6 2.5 12 2.5 12S6 18.5 12 18.5c1.8 0 3.3-.5 4.6-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l2.5-8h13L21 13v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.4"/></symbol>
+</svg>
 
-<!-- ============ NAVBAR ============ -->
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="#top" aria-label="Amanah, back to top">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1.3 2.1"></circle>
-        <circle cx="16" cy="17" r="5" fill="currentColor"></circle>
-        <circle class="brand-seal" cx="16" cy="3" r="2.6"></circle>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="demo-banner" id="demoBanner" hidden>
+  <div class="wrap">Preview mode. Nothing is really emailed. Codes and reminders appear in the <button type="button" class="link" data-open-inbox>demo inbox</button>.</div>
+</div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-row">
+    <a class="logo" href="#home" id="logoLink" aria-label="Amanah home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" class="lm-bg"/>
+        <circle cx="32" cy="35" r="16.5" class="lm-ring"/>
+        <circle cx="32" cy="35" r="6" class="lm-dot"/>
+        <circle cx="32" cy="17" r="6.2" class="lm-seal"/>
       </svg>
-      <span class="brand-name">Amanah</span>
+      <span>Amanah</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-      <span class="sr-only">Menu</span>
-    </button>
+    <nav class="nav nav-public public-only" aria-label="Main">
+      <a href="#how" data-nav="how">How it works</a>
+      <a href="#features" data-nav="features">Features</a>
+      <a href="#security" data-nav="security">Security</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+    </nav>
 
-    <nav class="site-nav" id="siteNav" aria-label="Main">
+    <nav class="nav nav-app app-only" aria-label="Your account">
+      <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#my-will" data-nav="my-will">My will</a>
+      <a href="#account" data-nav="account">Account</a>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="icon-btn inbox-btn" id="inboxBtn" aria-label="Open demo inbox" hidden>
+        <svg><use href="#i-inbox"/></svg><span class="badge" id="inboxBadge" hidden>0</span>
+      </button>
+      <a class="btn btn-ghost public-only guest-only hide-sm" href="#signin">Sign in</a>
+      <a class="btn btn-primary public-only guest-only" href="#signup">Get started</a>
+      <a class="btn btn-primary public-only member-only" href="#dashboard">Dashboard</a>
+      <button type="button" class="icon-btn public-only menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+      <div class="user-menu app-only">
+        <button type="button" class="user-btn" id="userBtn" aria-expanded="false" aria-controls="userMenu">
+          <span class="avatar" id="userAvatar">A</span>
+          <span class="user-name" id="userName">Account</span>
+          <svg class="chev"><use href="#i-down"/></svg>
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-head"><strong id="menuName"></strong><span id="menuEmail"></span></div>
+          <a href="#account">Account settings</a>
+          <button type="button" data-act="signout">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu public-only" id="mobileMenu" hidden>
+    <div class="wrap">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
-      <a href="#manage">My will</a>
+      <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-primary btn-sm" href="#write">Write your will</a>
-    </nav>
+      <div class="mobile-menu-actions">
+        <a class="btn btn-secondary btn-block guest-only" href="#signin">Sign in</a>
+        <a class="btn btn-primary btn-block guest-only" href="#signup">Create your account</a>
+        <a class="btn btn-primary btn-block member-only" href="#dashboard">Go to your dashboard</a>
+      </div>
+    </div>
   </div>
 </header>
 
-<div class="demo-bar" id="demoBar" hidden>
-  <div class="wrap"><strong>Preview mode.</strong> No real emails are sent. Use the demo console under <a href="#manage">My will</a> to skip ahead in time and watch the reminders and the delivery.</div>
-</div>
-
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
+<!-- ================================================================
+     HOME
+     ================================================================ -->
+<div class="view" data-view="home">
+
+  <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Leave your words in trust. We deliver them when you can't.</h1>
-        <p class="lead">Write your wasiyyah once. Every 90 days we check that you're still here, and if you stop answering, we email it to the people you chose.</p>
+        <h1 tabindex="-1">Write your will once. We make sure it reaches your family.</h1>
+        <p class="lead">Amanah keeps your wasiyyah private and checks in with you every 90 days. If you stop answering, we email it to the people you chose, with a personal note for each of them.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#write">Write your will</a>
-          <a class="btn btn-secondary" href="#how">See how it works</a>
+          <a class="btn btn-primary btn-lg guest-only" href="#signup">Create your account <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-secondary btn-lg guest-only" href="#signin">Sign in</a>
+          <a class="btn btn-primary btn-lg member-only" href="#dashboard">Go to your dashboard <svg><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="assurances">
-          <li>Works in every country</li>
-          <li>Two reminders before anything is sent</li>
-          <li>Edit or delete anytime</li>
-        </ul>
+        <p class="hero-note">Takes about ten minutes. Works in any country and any language.</p>
       </div>
 
-      <figure class="hero-card">
-        <div class="card-top">
-          <span class="chip chip-ok">Active</span>
-          <span class="mono small muted">Example will</span>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar">
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span class="mock-url">Dashboard</span>
+          </div>
+          <div class="mock-body">
+            <svg class="dial" id="heroDial"></svg>
+            <div class="mock-side">
+              <span class="chip chip-ok">Active</span>
+              <p class="mock-title">Safe for 62 more days</p>
+              <p class="mock-sub">Sent on <span data-mock="deadline"></span> if you don't check in</p>
+              <span class="btn btn-primary btn-sm mock-btn">I'm still here</span>
+            </div>
+          </div>
+          <ul class="mock-list">
+            <li><i class="dot dot-seal"></i>First reminder<span data-mock="r1"></span></li>
+            <li><i class="dot dot-seal"></i>Last reminder<span data-mock="r2"></span></li>
+            <li><i class="dot dot-ring"></i>Delivery to 3 people<span data-mock="deadline-short"></span></li>
+          </ul>
         </div>
-        <svg class="dial" id="heroDial" role="img" aria-label="Example: 62 of 90 days left before delivery"></svg>
-        <figcaption>
-          <dl class="mini-facts">
-            <div><dt>Next reminder</dt><dd>in 47 days</dd></div>
-            <div><dt>Delivers to</dt><dd>3 people</dd></div>
-          </dl>
-          <p class="hint">Brass marks are the two reminders. The dot at the top is delivery day.</p>
-        </figcaption>
-      </figure>
+        <div class="mock-mail">
+          <span class="mail-ico"><svg><use href="#i-mail"/></svg></span>
+          <div>
+            <p class="mm-from">Amanah · reminder</p>
+            <p class="mm-subj">14 days left: are you still here?</p>
+            <span class="mm-btn">I'm still here</span>
+          </div>
+        </div>
+        <p class="mock-caption">Example account</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section band" id="how" aria-labelledby="howTitle">
+  <section class="facts-strip">
+    <div class="wrap facts-row">
+      <p><strong>Every 90 days</strong> we ask if you're still here</p>
+      <p><strong>Two reminders</strong> before anything is sent</p>
+      <p><strong>Up to 10 people</strong> with a private note for each</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" aria-labelledby="howTitle">
     <div class="wrap">
       <header class="section-head">
         <h2 id="howTitle">How it works</h2>
-        <p>Check in once every 90 days and your will stays private. Stop answering and it goes out.</p>
+        <p>Answer once every 90 days and your will stays private. Stop answering and it goes out.</p>
       </header>
 
       <div class="cycle" aria-hidden="true">
-        <div class="cycle-zones">
-          <span>Days 0–74 · nothing is sent</span>
-          <span>Days 75–90 · two reminders, then delivery</span>
-        </div>
         <div class="cycle-track">
           <span class="zone zone-quiet"></span>
           <span class="zone zone-rem"></span>
@@ -102,289 +195,668 @@
           <i class="mark mark-rem" style="--at:98.889%"></i>
           <i class="mark mark-end" style="--at:100%"></i>
         </div>
-        <div class="cycle-axis">
-          <span style="--at:0%">Day 0</span>
-          <span style="--at:50%">Day 45</span>
-          <span style="--at:100%">Day 90</span>
-        </div>
+        <div class="cycle-axis"><span>Day 0</span><span class="mid">Day 45</span><span>Day 90</span></div>
       </div>
 
       <ol class="steps">
-        <li class="step-start">
-          <span class="day">Day 0</span>
-          <h3>Write it and confirm your email</h3>
-          <p>Write one message for everyone and a private note for each person. The timer starts when you click the link we email you.</p>
+        <li class="step">
+          <span class="step-day">Day 0</span>
+          <h3>Create an account and write it</h3>
+          <p>Confirm your email, write one message for everyone and a private note for each person. Saving starts the timer.</p>
         </li>
-        <li class="step-rem">
-          <span class="day">Day 75</span>
-          <h3>First reminder, 15 days left</h3>
-          <p>We email you. One click on <strong>I'm still here</strong> sets the timer back to 90 days.</p>
+        <li class="step step-rem">
+          <span class="step-day">Day 75</span>
+          <h3>First reminder</h3>
+          <p>We email you with 15 days left. One click on <strong>I'm still here</strong> gives you another 90 days.</p>
         </li>
-        <li class="step-rem">
-          <span class="day">Day 89</span>
-          <h3>Last reminder, 1 day left</h3>
-          <p>A second email with the same button. Nothing has gone to anyone yet.</p>
+        <li class="step step-rem">
+          <span class="step-day">Day 89</span>
+          <h3>Last reminder</h3>
+          <p>A second email with the same button, one day before. Nothing has gone to anyone yet.</p>
         </li>
-        <li class="step-end">
-          <span class="day">Day 90</span>
+        <li class="step step-end">
+          <span class="step-day">Day 90</span>
           <h3>Delivered</h3>
-          <p>No reply to either reminder? Each person receives your will and their own note. We also email you to say it went out.</p>
+          <p>No answer to either reminder? Each person receives your will and their own note.</p>
         </li>
       </ol>
 
-      <p class="loop-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v4h-4"></path></svg>
-        <span>Check in at any point, from a reminder or from your will page, and the 90 days start again.</span>
-      </p>
+      <p class="loop-note"><svg><use href="#i-refresh"/></svg><span>You can check in any time from your dashboard, too. The 90 days always start again from that moment.</span></p>
     </div>
   </section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="section" id="features" aria-labelledby="featuresTitle">
+  <!-- Features -->
+  <section class="section section-soft" id="features" aria-labelledby="featuresTitle">
     <div class="wrap">
       <header class="section-head">
-        <h2 id="featuresTitle">Made for the message that has to arrive</h2>
-        <p>Simple enough for anyone in your family to use. Careful enough for what it carries.</p>
+        <h2 id="featuresTitle">Simple for you. Careful with what it carries.</h2>
+        <p>Everything you need to leave clear instructions, and nothing you don't.</p>
       </header>
       <ul class="features">
         <li>
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-          <h3>One click to say "I'm still here"</h3>
-          <p>Every reminder has a button. One click gives you a fresh 90 days. No password to remember.</p>
+          <span class="f-icon"><svg><use href="#i-lock"/></svg></span>
+          <h3>Your own private account</h3>
+          <p>Sign in with Google or with your email and password to see your timer, change your will or check in.</p>
         </li>
         <li>
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></span>
-          <h3>Two reminders before anything is sent</h3>
-          <p>We email you 15 days and 1 day before the deadline. Nothing goes to anyone while you're answering.</p>
+          <span class="f-icon"><svg><use href="#i-check"/></svg></span>
+          <h3>One click to check in</h3>
+          <p>Every reminder has an <strong>I'm still here</strong> button. It works without signing in.</p>
         </li>
         <li>
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c.8-3.5 3-5.5 6-5.5s5.2 2 6 5.5"></path><path d="M16 7h5M16 11h5"></path></svg></span>
-          <h3>A private note for each person</h3>
-          <p>Everyone receives your main message. Each person also gets a note that only they can read.</p>
+          <span class="f-icon"><svg><use href="#i-bell"/></svg></span>
+          <h3>Two reminders first</h3>
+          <p>We email you 15 days and 1 day before the deadline. Nothing is sent while you're answering.</p>
         </li>
         <li>
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"></path></svg></span>
-          <h3>Works from any country</h3>
-          <p>All you need is an email address. Write in any language. Dates show in your own time zone.</p>
+          <span class="f-icon"><svg><use href="#i-users"/></svg></span>
+          <h3>A note for each person</h3>
+          <p>Everyone receives your main message. Each person also gets a note only they can read.</p>
         </li>
         <li>
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"></path><path d="M14 7l3 3"></path></svg></span>
-          <h3>Edit or delete anytime</h3>
-          <p>Change what you wrote or who receives it. Saving a change counts as a check-in. Deleting wipes the text.</p>
+          <span class="f-icon"><svg><use href="#i-globe"/></svg></span>
+          <h3>Any country, any language</h3>
+          <p>All you need is an email address. Urdu and Arabic are written right to left automatically.</p>
         </li>
         <li>
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7.5l9 6 9-6"></path></svg></span>
-          <h3>No timer without your email</h3>
-          <p>The timer starts only after you confirm your address. A typo can't leave a will running without you.</p>
+          <span class="f-icon"><svg><use href="#i-edit"/></svg></span>
+          <h3>Change it whenever you like</h3>
+          <p>Edit what you wrote or who receives it. Saving a change also resets your timer.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ WRITE ============ -->
-  <section class="section band" id="write" aria-labelledby="writeTitle">
-    <div class="wrap write-grid">
-      <div class="write-intro">
-        <h2 id="writeTitle">Write your will</h2>
-        <p id="writeLead">Take your time. You can change it later, and every change counts as a check-in.</p>
-        <h3 class="tips-title">What people usually include</h3>
-        <ul class="tips">
-          <li>Debts you owe and debts owed to you, and where the papers are</li>
-          <li>What should go to whom, and who should handle it</li>
-          <li>Where your documents, keys and registered will are kept</li>
-          <li>The words you want each person to hear</li>
-        </ul>
-        <p class="notice notice-warn">Leave out passwords, PINs and card numbers. Write where they're kept instead.</p>
-      </div>
-
-      <div class="write-panel">
-        <form class="will-form card" id="willForm" novalidate>
-          <fieldset>
-            <legend>About you</legend>
-            <div class="grid-2">
-              <div class="field">
-                <label for="ownerName">Your full name</label>
-                <input type="text" id="ownerName" name="ownerName" autocomplete="name" maxlength="80" placeholder="e.g. Ahmed Raza">
-              </div>
-              <div class="field">
-                <label for="ownerEmail">Your email</label>
-                <input type="email" id="ownerEmail" name="ownerEmail" autocomplete="email" maxlength="120" placeholder="you@example.com">
-              </div>
-            </div>
-            <p class="hint">Reminders go to this address. You'll confirm it before anything starts.</p>
-          </fieldset>
-
-          <fieldset>
-            <legend>Your will</legend>
-            <div class="field">
-              <label for="message">Message for everyone</label>
-              <p class="hint" id="messageHint">Write in any language. Everyone you add below receives this text.</p>
-              <textarea id="message" name="message" dir="auto" maxlength="15000" aria-describedby="messageHint msgCount" placeholder="To my family,"></textarea>
-              <span class="counter" id="msgCount">0 / 15,000</span>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Who receives it</legend>
-            <div class="recipients" id="recipients"></div>
-            <div class="rec-foot">
-              <button type="button" class="btn btn-secondary btn-sm" id="addRecipient">+ Add another person</button>
-              <span class="counter" id="recCount">1 of 10</span>
-            </div>
-          </fieldset>
-
-          <label class="check" for="agree">
-            <input type="checkbox" id="agree">
-            <span>I understand that if I don't check in for 90 days, Amanah emails this will to the people above, and that it isn't a legal will.</span>
-          </label>
-
-          <p class="form-error" id="formError" role="alert" hidden></p>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="submitBtn">Save my will</button>
-            <button type="button" class="btn btn-ghost" id="cancelEdit" hidden>Cancel editing</button>
-          </div>
-        </form>
-
-        <div class="card form-done" id="formDone" tabindex="-1" hidden>
-          <h3>Check your inbox</h3>
-          <p>We sent a confirmation link to <strong id="doneEmail"></strong>. Your 90-day timer starts when you click it.</p>
-          <p>The same email has your private link for checking, editing or deleting your will. Keep it.</p>
-          <p class="demo-only notice notice-brass" hidden>In this preview the email is in the demo outbox under My will.</p>
-          <div class="form-actions">
-            <a class="btn btn-primary demo-only" href="#manage" hidden>Open the demo outbox</a>
-            <button type="button" class="btn btn-secondary" id="startOver">Write another will</button>
-          </div>
+  <!-- Security -->
+  <section class="section" id="security" aria-labelledby="securityTitle">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="securityTitle">Security and privacy</h2>
+        <p>What we do to protect your account, and what you should know before you write.</p>
+      </header>
+      <div class="sec-grid">
+        <div class="sec-card">
+          <h3><svg><use href="#i-shield"/></svg>How we protect your account</h3>
+          <ul class="ticks">
+            <li>Passwords are stored as salted hashes, never as plain text.</li>
+            <li>Every account proves it owns its email address, with a one-time code or through Google.</li>
+            <li>Links in reminder emails can only reset your timer. They can't open or change your will.</li>
+            <li>You can sign out of every device from your account page.</li>
+          </ul>
+        </div>
+        <div class="sec-card sec-card-plain">
+          <h3><svg><use href="#i-info"/></svg>What you should know</h3>
+          <ul class="ticks ticks-muted">
+            <li>Your will is stored on our server until it's delivered or you delete it.</li>
+            <li>The people who run the server can technically read stored wills. Leave out passwords, PINs and card numbers.</li>
+            <li>Email can land in spam. Tell someone you trust that you use Amanah.</li>
+            <li>Amanah isn't a legal will. Keep a registered will too.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ MY WILL (DASHBOARD) ============ -->
-  <section class="section" id="manage" aria-labelledby="manageTitle">
-    <div class="wrap">
-      <header class="section-head">
-        <h2 id="manageTitle">My will</h2>
-        <p>See when your will would be sent, tell us you're still here, or change it.</p>
-      </header>
-      <div id="manageRoot"><div class="card loading">Loading your will…</div></div>
-      <aside class="demo-console" id="demoConsole" aria-label="Demo console" hidden></aside>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="section band" id="faq" aria-labelledby="faqTitle">
+  <!-- FAQ -->
+  <section class="section section-soft" id="faq" aria-labelledby="faqTitle">
     <div class="wrap faq-grid">
       <header class="section-head">
         <h2 id="faqTitle">Questions people ask</h2>
-        <p>Still unsure? Write to us at <span class="mono contact">hello@yourdomain.com</span></p>
+        <p>Can't find your answer? Email us at <span class="contact">hello@yourdomain.com</span></p>
       </header>
       <div class="faq">
         <details>
           <summary>What counts as checking in?</summary>
-          <div><p>Any of these resets your timer to 90 days: clicking <strong>I'm still here</strong> in a reminder email, pressing it on your will page, or saving a change to your will.</p></div>
+          <p>Any of these resets your timer to 90 days: clicking <strong>I'm still here</strong> in a reminder email, pressing it on your dashboard, or saving a change to your will.</p>
         </details>
         <details>
           <summary>What if I miss the reminders?</summary>
-          <div><p>We send two, 15 days and 1 day before the deadline. If neither gets a reply, your will is sent on day 90. Add our address to your contacts so reminders don't land in spam. If you'll be offline for a long time, check in just before you go and you'll have 90 days from that moment.</p></div>
+          <p>We send two, 15 days and 1 day before the deadline. If neither gets an answer, your will is sent on day 90. Add our address to your contacts so reminders don't land in spam. Going offline for a while? Check in just before you leave and you'll have 90 days from that moment.</p>
         </details>
         <details>
           <summary>Is this a legal will?</summary>
-          <div><p>No. Amanah delivers your words by email. In most countries a legal will has to be written, signed and witnessed under local law. Use Amanah alongside a registered will, for example to tell your family where that will is kept.</p></div>
+          <p>No. Amanah delivers your words by email. In most countries a legal will has to be written, signed and witnessed under local law. Use Amanah alongside it, for example to tell your family where your registered will is kept.</p>
         </details>
         <details>
-          <summary>I'm Muslim. Does Amanah follow the rules of wasiyyah?</summary>
-          <div><p>Amanah delivers what you write. It doesn't divide an estate. In Islamic law a bequest is generally limited to one-third of what remains after debts, and the schools of law differ on bequests to heirs. Ask a scholar you trust before you write down shares.</p></div>
+          <summary>Does Amanah follow the rules of wasiyyah?</summary>
+          <p>Amanah delivers what you write. It doesn't divide an estate. In Islamic law a bequest is generally limited to one third of what remains after debts, and the schools of law differ on bequests to heirs. Ask a scholar you trust before you write down shares.</p>
+        </details>
+        <details>
+          <summary>I forgot my password.</summary>
+          <p>On the sign-in page choose <strong>Forgot password?</strong>. We'll email you a code to set a new one. If you signed up with Google, just choose <strong>Continue with Google</strong>.</p>
         </details>
         <details>
           <summary>Who can read my will?</summary>
-          <div><p>Your will is stored until it's delivered or you delete it. The people you named see it only after delivery, and each sees only their own private note. The service operator can technically access stored data, so don't write passwords, PINs or card numbers.</p></div>
+          <p>Only you, until it's delivered. Then each person sees your main message and their own note, never anyone else's. As with any online service, the people who run the server can technically access stored data.</p>
         </details>
         <details>
-          <summary>I lost the email with my link.</summary>
-          <div><p>Go to <a href="#manage">My will</a> and use <strong>Email me my link</strong>. We'll send it to the address you confirmed.</p></div>
-        </details>
-        <details>
-          <summary>Does it work in my country and language?</summary>
-          <div><p>Yes. All you need is an email address. Write in any language, including Urdu and Arabic. Dates are shown in your own time zone.</p></div>
+          <summary>Can I delete everything?</summary>
+          <p>Yes. You can delete your will from the editor, or delete your whole account from the account page. Both wipe what you wrote.</p>
         </details>
       </div>
     </div>
   </section>
 
+  <section class="cta-band">
+    <div class="wrap cta-row">
+      <div>
+        <h2>Write it down while you can.</h2>
+        <p>You can change it whenever you like, and nothing is sent while you keep checking in.</p>
+      </div>
+      <a class="btn btn-on-brand btn-lg guest-only" href="#signup">Create your account</a>
+      <a class="btn btn-on-brand btn-lg member-only" href="#dashboard">Go to your dashboard</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================================================================
+     AUTH (sign in, sign up, verify, forgot, reset)
+     ================================================================ -->
+<div class="view" data-view="auth" hidden>
+  <div class="auth">
+    <div class="auth-main">
+      <div class="auth-box">
+
+        <section class="auth-panel" data-panel="signin" aria-labelledby="signinTitle">
+          <h1 id="signinTitle" tabindex="-1">Sign in</h1>
+          <p class="auth-sub">Welcome back. Check in, or update your will.</p>
+          <div class="oauth" data-oauth hidden>
+            <div class="google-slot" data-google-slot="signin"></div>
+            <button type="button" class="btn btn-secondary btn-lg btn-block demo-only" data-act="google-demo">Continue with Google</button>
+            <p class="divider"><span>or sign in with email</span></p>
+          </div>
+          <form id="signinForm" class="stack" novalidate>
+            <div class="field">
+              <label for="siEmail">Email</label>
+              <input id="siEmail" type="email" autocomplete="email" inputmode="email" maxlength="120">
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="siPassword">Password</label><a class="small-link" href="#forgot">Forgot password?</a></div>
+              <div class="pw-field">
+                <input id="siPassword" type="password" autocomplete="current-password" maxlength="200">
+                <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+          </form>
+          <div class="demo-account demo-only">
+            <p>Exploring the preview? Sign in to the example account.</p>
+            <button type="button" class="btn btn-secondary btn-block" data-act="demo-login">Use example account</button>
+          </div>
+          <p class="auth-switch">New to Amanah? <a href="#signup">Create an account</a></p>
+        </section>
+
+        <section class="auth-panel" data-panel="signup" aria-labelledby="signupTitle" hidden>
+          <h1 id="signupTitle" tabindex="-1">Create your account</h1>
+          <p class="auth-sub">Reminders go to the email address you sign up with.</p>
+          <div class="oauth" data-oauth hidden>
+            <div class="google-slot" data-google-slot="signup"></div>
+            <button type="button" class="btn btn-secondary btn-lg btn-block demo-only" data-act="google-demo">Continue with Google</button>
+            <p class="oauth-note">By continuing with Google, you agree to the <button type="button" class="link" data-dialog="termsDialog">Terms</button> and <button type="button" class="link" data-dialog="privacyDialog">Privacy policy</button>.</p>
+            <p class="divider"><span>or sign up with email</span></p>
+          </div>
+          <form id="signupForm" class="stack" novalidate>
+            <div class="field">
+              <label for="suName">Full name</label>
+              <input id="suName" type="text" autocomplete="name" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="suEmail">Email</label>
+              <input id="suEmail" type="email" autocomplete="email" inputmode="email" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="suPassword">Password</label>
+              <div class="pw-field">
+                <input id="suPassword" type="password" autocomplete="new-password" maxlength="200" aria-describedby="suPwHint">
+                <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+              </div>
+              <p class="hint" id="suPwHint">At least 8 characters.</p>
+            </div>
+            <p class="tz-line"><svg><use href="#i-globe"/></svg><span>Time zone: <strong class="tz-name">UTC</strong>. Detected from this device.</span></p>
+            <label class="check" for="suAgree">
+              <input type="checkbox" id="suAgree">
+              <span>I agree to the <button type="button" class="link" data-dialog="termsDialog">Terms</button> and <button type="button" class="link" data-dialog="privacyDialog">Privacy policy</button>.</span>
+            </label>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#signin">Sign in</a></p>
+        </section>
+
+        <section class="auth-panel" data-panel="verify" aria-labelledby="verifyTitle" hidden>
+          <span class="auth-ico"><svg><use href="#i-mail"/></svg></span>
+          <h1 id="verifyTitle" tabindex="-1">Check your email</h1>
+          <p class="auth-sub">We sent a 6-digit code to <strong id="verifyEmail"></strong>. It works for 15 minutes.</p>
+          <form id="verifyForm" class="stack" novalidate>
+            <div class="field">
+              <label for="verifyCode">Verification code</label>
+              <input id="verifyCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Confirm email</button>
+          </form>
+          <p class="auth-switch">
+            <button type="button" class="link" data-act="resend" data-purpose="verify">Send a new code</button>
+            <span class="sep">·</span>
+            <a href="#signup">Use a different email</a>
+          </p>
+        </section>
+
+        <section class="auth-panel" data-panel="forgot" aria-labelledby="forgotTitle" hidden>
+          <h1 id="forgotTitle" tabindex="-1">Reset your password</h1>
+          <p class="auth-sub">Enter the email you signed up with and we'll send you a code.</p>
+          <form id="forgotForm" class="stack" novalidate>
+            <div class="field">
+              <label for="fgEmail">Email</label>
+              <input id="fgEmail" type="email" autocomplete="email" inputmode="email" maxlength="120">
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Send code</button>
+          </form>
+          <p class="auth-switch">Remembered it? <a href="#signin">Sign in</a></p>
+        </section>
+
+        <section class="auth-panel" data-panel="reset" aria-labelledby="resetTitle" hidden>
+          <span class="auth-ico"><svg><use href="#i-lock"/></svg></span>
+          <h1 id="resetTitle" tabindex="-1">Choose a new password</h1>
+          <p class="auth-sub">If <strong id="resetEmail"></strong> has an account, we've emailed it a 6-digit code.</p>
+          <form id="resetForm" class="stack" novalidate>
+            <div class="field">
+              <label for="resetCode">Code from the email</label>
+              <input id="resetCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+            </div>
+            <div class="field">
+              <label for="rsPassword">New password</label>
+              <div class="pw-field">
+                <input id="rsPassword" type="password" autocomplete="new-password" maxlength="200">
+                <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+              </div>
+              <p class="hint">At least 8 characters. You'll be signed out on other devices.</p>
+            </div>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Save new password</button>
+          </form>
+          <p class="auth-switch">
+            <button type="button" class="link" data-act="resend" data-purpose="reset">Send a new code</button>
+            <span class="sep">·</span>
+            <a href="#signin">Back to sign in</a>
+          </p>
+        </section>
+
+      </div>
+    </div>
+
+    <aside class="auth-aside" aria-hidden="true">
+      <div class="aside-inner">
+        <svg class="dial dial-brand" id="authDial"></svg>
+        <h2>Your will stays private until it's needed.</h2>
+        <ul class="aside-list">
+          <li>We check in with you every 90 days</li>
+          <li>Two reminders before anything is sent</li>
+          <li>One click resets the timer</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ================================================================
+     DASHBOARD
+     ================================================================ -->
+<div class="view app-view" data-view="dashboard" hidden>
+  <div class="wrap app-wrap" id="dashRoot"></div>
+</div>
+
+<!-- ================================================================
+     WILL EDITOR
+     ================================================================ -->
+<div class="view app-view" data-view="my-will" hidden>
+  <div class="wrap app-wrap">
+    <div class="page-head">
+      <div>
+        <h1 id="editorTitle" tabindex="-1">Write your will</h1>
+        <p class="muted" id="editorLead">Take your time. You can change it whenever you like.</p>
+      </div>
+    </div>
+
+    <p class="notice notice-brand" id="draftNotice" hidden>
+      We restored a draft you hadn't saved on this device.
+      <button type="button" class="link" id="discardDraft">Discard draft</button>
+    </p>
+
+    <div class="editor">
+      <form id="willForm" class="editor-main" novalidate>
+        <section class="card form-card">
+          <h2>Your message</h2>
+          <p class="muted">Everyone you add below receives this. Write in any language.</p>
+          <div class="field">
+            <label for="message" class="sr-only">Message for everyone</label>
+            <textarea id="message" dir="auto" maxlength="15000" placeholder="To my family," aria-describedby="msgCount"></textarea>
+            <span class="counter" id="msgCount">0 / 15,000</span>
+          </div>
+        </section>
+
+        <section class="card form-card">
+          <div class="card-head">
+            <div>
+              <h2>Who receives it</h2>
+              <p class="muted">Each person gets your message and their own private note.</p>
+            </div>
+            <span class="counter" id="recCount">1 of 10</span>
+          </div>
+          <div class="recipients" id="recipients"></div>
+          <button type="button" class="btn btn-secondary" id="addRecipient"><svg><use href="#i-plus"/></svg>Add another person</button>
+        </section>
+
+        <section class="card form-card danger-zone" id="dangerZone" hidden>
+          <h2>Delete this will</h2>
+          <p class="muted">Your message and the list of people are wiped and nothing will be sent. Your account stays open.</p>
+          <div id="delWillAsk"><button type="button" class="btn btn-danger-outline" id="delWillBtn">Delete will</button></div>
+          <div class="confirm-box" id="delWillConfirm" hidden>
+            <p><strong>Delete your will for good?</strong> This can't be undone.</p>
+            <div class="row">
+              <button type="button" class="btn btn-danger" id="delWillYes">Yes, delete it</button>
+              <button type="button" class="btn btn-ghost" id="delWillNo">Keep it</button>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <aside class="editor-side">
+        <div class="card side-card">
+          <h2>Before you save</h2>
+          <dl class="facts">
+            <div><dt>People</dt><dd id="sumPeople">1</dd></div>
+            <div><dt>Message</dt><dd id="sumWords">0 words</dd></div>
+            <div><dt>Timer</dt><dd id="sumTimer">Starts when you save</dd></div>
+          </dl>
+          <label class="check" for="agree" id="agreeRow">
+            <input type="checkbox" id="agree">
+            <span>I understand that if I don't check in for 90 days, Amanah emails this will to these people, and that it isn't a legal will.</span>
+          </label>
+          <p class="form-error" id="willError" role="alert" hidden></p>
+          <button type="submit" form="willForm" class="btn btn-primary btn-lg btn-block save-btn">Save and start timer</button>
+          <button type="button" class="btn btn-secondary btn-block" id="previewBtn"><svg><use href="#i-eye"/></svg>Preview the email</button>
+          <p class="small muted" id="draftStatus">Your draft is saved on this device as you type.</p>
+        </div>
+        <div class="card tips-card">
+          <h3>What people usually include</h3>
+          <ul class="ticks ticks-muted">
+            <li>Debts you owe and are owed, and where the papers are</li>
+            <li>What should go to whom, and who should handle it</li>
+            <li>Where your documents, keys and registered will are kept</li>
+            <li>The words you want each person to hear</li>
+          </ul>
+          <p class="notice notice-warn">Leave out passwords, PINs and card numbers. Write where they're kept instead.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="save-bar" id="saveBar">
+    <button type="submit" form="willForm" class="btn btn-primary btn-block save-btn">Save and start timer</button>
+  </div>
+</div>
+
+<!-- ================================================================
+     ACCOUNT
+     ================================================================ -->
+<div class="view app-view" data-view="account" hidden>
+  <div class="wrap app-wrap">
+    <div class="page-head">
+      <div>
+        <h1 tabindex="-1">Account</h1>
+        <p class="muted">Your details, password and devices.</p>
+      </div>
+    </div>
+
+    <div class="account-grid">
+      <section class="card set-card">
+        <h2>Profile</h2>
+        <form id="profileForm" class="stack" novalidate>
+          <div class="field">
+            <label for="acName">Full name</label>
+            <input id="acName" type="text" autocomplete="name" maxlength="80">
+            <p class="hint">Shown to the people who receive your will.</p>
+          </div>
+          <div class="field">
+            <label for="acEmail">Email</label>
+            <input id="acEmail" type="email" readonly>
+            <p class="hint">Reminders go here. To use a different email, create a new account.</p>
+          </div>
+          <div class="field">
+            <span class="label">Sign-in method</span>
+            <p class="muted" id="acMethod">Email and password</p>
+          </div>
+          <div class="field">
+            <span class="label">Time zone for emails</span>
+            <div class="tz-row">
+              <strong id="acTz">UTC</strong>
+              <button type="button" class="btn btn-secondary btn-sm" id="useDeviceTz" hidden>Use this device's time zone</button>
+            </div>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <div><button class="btn btn-primary" type="submit">Save profile</button></div>
+        </form>
+      </section>
+
+      <section class="card set-card">
+        <h2>Password</h2>
+        <p class="muted" id="pwIntro" hidden>You sign in with Google. Add a password if you also want to sign in with your email.</p>
+        <form id="passwordForm" class="stack" novalidate>
+          <input type="text" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true" id="pwUser">
+          <div class="field" id="pwCurrentField">
+            <label for="pwCurrent">Current password</label>
+            <div class="pw-field">
+              <input id="pwCurrent" type="password" autocomplete="current-password" maxlength="200">
+              <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pwNew" id="pwNewLabel">New password</label>
+            <div class="pw-field">
+              <input id="pwNew" type="password" autocomplete="new-password" maxlength="200">
+              <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+            </div>
+            <p class="hint">At least 8 characters. Other devices will be signed out.</p>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <div><button class="btn btn-primary" type="submit" id="pwSubmit">Change password</button></div>
+        </form>
+      </section>
+
+      <section class="card set-card">
+        <h2>Devices</h2>
+        <p class="muted">Signed in on a shared or lost device? Sign out everywhere, including here.</p>
+        <div class="row">
+          <button type="button" class="btn btn-secondary" data-act="signout">Sign out</button>
+          <button type="button" class="btn btn-secondary" id="signoutAll">Sign out of all devices</button>
+        </div>
+      </section>
+
+      <section class="card set-card danger-zone">
+        <h2>Delete account</h2>
+        <p class="muted">Your account, your will and your list of people are deleted. Nothing will be sent to anyone.</p>
+        <form id="deleteForm" class="stack" novalidate>
+          <div class="field">
+            <label for="delPassword" id="delLabel">Enter your password to confirm</label>
+            <input id="delPassword" type="password" autocomplete="current-password" maxlength="200">
+          </div>
+          <label class="check" for="delConfirm">
+            <input type="checkbox" id="delConfirm">
+            <span>I understand this can't be undone.</span>
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+          <div><button class="btn btn-danger" type="submit">Delete my account</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     CHECK-IN FROM EMAIL LINK
+     ================================================================ -->
+<div class="view" data-view="checkin" hidden>
+  <div class="wrap narrow" id="checkinRoot"></div>
+</div>
+
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer">
+<!-- ============ FOOTER (public) ============ -->
+<footer class="site-footer public-only">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="#top" aria-label="Amanah, back to top">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1.3 2.1"></circle>
-          <circle cx="16" cy="17" r="5" fill="currentColor"></circle>
-          <circle class="brand-seal" cx="16" cy="3" r="2.6"></circle>
+      <a class="logo logo-light" href="#home" aria-label="Amanah home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="15" class="lm-bg"/>
+          <circle cx="32" cy="35" r="16.5" class="lm-ring"/>
+          <circle cx="32" cy="35" r="6" class="lm-dot"/>
+          <circle cx="32" cy="17" r="6.2" class="lm-seal"/>
         </svg>
-        <span class="brand-name">Amanah</span>
+        <span>Amanah</span>
       </a>
       <p>Your words, kept in trust until they're needed.</p>
       <p class="small">Amanah is not a law firm and doesn't give legal or religious advice.</p>
     </div>
-
     <nav class="footer-col" aria-label="Product">
-      <h4>Product</h4>
+      <h3>Product</h3>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
-      <a href="#write">Write your will</a>
-      <a href="#manage">My will</a>
-    </nav>
-
-    <nav class="footer-col" aria-label="Help">
-      <h4>Help</h4>
+      <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
-      <a href="#manage">Lost your link?</a>
-      <span class="mono contact">hello@yourdomain.com</span>
     </nav>
-
-    <nav class="footer-col" aria-label="Legal">
-      <h4>Legal</h4>
-      <button type="button" class="link-btn" data-dialog="privacyDialog">Privacy</button>
-      <button type="button" class="link-btn" data-dialog="termsDialog">Terms</button>
+    <nav class="footer-col" aria-label="Account">
+      <h3>Account</h3>
+      <a href="#signup">Create an account</a>
+      <a href="#signin">Sign in</a>
+      <a href="#forgot">Reset password</a>
+    </nav>
+    <nav class="footer-col" aria-label="Legal and contact">
+      <h3>Legal</h3>
+      <button type="button" class="link" data-dialog="privacyDialog">Privacy policy</button>
+      <button type="button" class="link" data-dialog="termsDialog">Terms</button>
+      <span class="contact">hello@yourdomain.com</span>
     </nav>
   </div>
   <div class="wrap footer-base">
-    <span>© <span id="year">2026</span> Amanah</span>
-    <span>Times shown in <span class="tz-name">your time zone</span></span>
+    <span>© <span class="year">2026</span> Amanah</span>
+    <span>Times are shown in <span class="tz-name">your time zone</span></span>
   </div>
 </footer>
 
-<!-- ============ DIALOGS ============ -->
-<dialog id="privacyDialog" aria-labelledby="privacyTitle">
-  <div class="dialog-body">
-    <h2 id="privacyTitle">Privacy</h2>
-    <p><strong>What we store.</strong> Your name and email, your will, the names, emails and notes of the people you chose, your time zone, and the dates you checked in.</p>
-    <p><strong>Why.</strong> To send you reminders and, if you stop checking in, to deliver your will.</p>
-    <p><strong>Who sees it.</strong> The people you named, only after delivery. Each person sees the main message and only their own note. The service operator can technically access stored data, which is why we ask you not to include passwords or financial details.</p>
-    <p><strong>Deleting.</strong> Deleting your will wipes its text and the list of people. Drafts whose email is never confirmed are deleted after 7 days.</p>
-    <p><strong>Email.</strong> Emails are sent through Google's mail service.</p>
+<!-- ============ FOOTER (signed in) ============ -->
+<footer class="app-footer app-only">
+  <div class="wrap app-footer-row">
+    <span>© <span class="year">2026</span> Amanah</span>
+    <span class="app-footer-links">
+      <button type="button" class="link" data-dialog="privacyDialog">Privacy</button>
+      <button type="button" class="link" data-dialog="termsDialog">Terms</button>
+      <span class="contact">hello@yourdomain.com</span>
+    </span>
   </div>
-  <div class="dialog-foot"><button type="button" class="btn btn-secondary" data-close>Close</button></div>
+</footer>
+
+<!-- ============ MOBILE TAB BAR (signed in) ============ -->
+<nav class="tabbar app-only" aria-label="Your account">
+  <a href="#dashboard" data-nav="dashboard"><svg><use href="#i-home"/></svg><span>Dashboard</span></a>
+  <a href="#my-will" data-nav="my-will"><svg><use href="#i-file"/></svg><span>My will</span></a>
+  <a href="#account" data-nav="account"><svg><use href="#i-user"/></svg><span>Account</span></a>
+</nav>
+
+<!-- ============ DIALOGS ============ -->
+<dialog id="previewDialog" aria-labelledby="previewTitle">
+  <div class="dialog-head">
+    <h2 id="previewTitle">What they'll receive</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="dialog-body">
+    <div class="field">
+      <label for="previewWho">Show the email for</label>
+      <select id="previewWho"></select>
+    </div>
+    <div class="mail-preview">
+      <div class="mail-meta">
+        <span>From: Amanah</span>
+        <span id="pvTo"></span>
+        <strong id="pvSubject"></strong>
+      </div>
+      <div class="mail-text" id="pvBody" dir="auto"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="googleDemoDialog" aria-labelledby="gdTitle">
+  <div class="dialog-head">
+    <h2 id="gdTitle">Continue with Google</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <form class="dialog-body" id="googleDemoForm" novalidate>
+    <p class="notice notice-warn">Preview only. On your live site this button opens Google's own sign-in window, and Google tells Amanah your name and email address. Here you can type them in to see what happens next. No password is needed.</p>
+    <div class="field">
+      <label for="gdName">Name on the Google account</label>
+      <input id="gdName" type="text" maxlength="80" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="gdEmail">Google account email</label>
+      <input id="gdEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@gmail.com">
+    </div>
+    <p class="form-error" role="alert" hidden></p>
+    <button class="btn btn-primary btn-lg btn-block" type="submit">Continue</button>
+  </form>
+</dialog>
+
+<dialog id="privacyDialog" aria-labelledby="privacyTitle">
+  <div class="dialog-head">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="dialog-body prose">
+    <p><strong>What we store.</strong> Your name, email, a salted hash of your password, your time zone, your will, the names, emails and notes of the people you chose, and a short log of account activity such as check-ins.</p>
+    <p><strong>Google sign-in.</strong> If you continue with Google, Google tells us your name, email address and account ID. We can't see your Gmail, contacts or anything else in your Google account.</p>
+    <p><strong>Why.</strong> To let you sign in, send you reminders and, if you stop checking in, deliver your will.</p>
+    <p><strong>Who sees it.</strong> The people you named, only after delivery. Each sees the main message and only their own note. The people who run the service can technically access stored data, which is why we ask you not to include passwords or financial details.</p>
+    <p><strong>Deleting.</strong> Deleting your will or your account wipes what you wrote. Accounts that never confirm their email are deleted after 7 days.</p>
+    <p><strong>Email.</strong> Emails are sent through Google's mail service. We don't send newsletters or share your address.</p>
+  </div>
 </dialog>
 
 <dialog id="termsDialog" aria-labelledby="termsTitle">
-  <div class="dialog-body">
+  <div class="dialog-head">
     <h2 id="termsTitle">Terms</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="dialog-body prose">
     <p><strong>Not a legal will.</strong> Amanah delivers a message by email. It doesn't replace a will made under the law of your country.</p>
     <p><strong>Delivery isn't guaranteed.</strong> Email can be blocked, filtered as spam or sent to an inbox nobody reads. Keep a written will and tell someone you trust where it is.</p>
-    <p><strong>Your responsibility.</strong> Only write what you have the right to share. Don't use Amanah to send unwanted or harmful messages. We may remove wills that do.</p>
-    <p><strong>Checking in.</strong> If you don't respond for 90 days, your will is sent. We can't recall an email once it has been delivered.</p>
+    <p><strong>Your responsibility.</strong> Keep your password safe and only write what you have the right to share. Don't use Amanah to send unwanted or harmful messages. We may close accounts that do.</p>
+    <p><strong>Checking in.</strong> If you don't respond for 90 days, your will is sent. An email can't be recalled once it has been delivered.</p>
     <p><strong>As is.</strong> The service is provided as it is, without warranties.</p>
   </div>
-  <div class="dialog-foot"><button type="button" class="btn btn-secondary" data-close>Close</button></div>
 </dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!-- ============ DEMO INBOX ============ -->
+<div class="drawer-scrim" id="inboxScrim" hidden></div>
+<aside class="drawer" id="inbox" aria-labelledby="inboxTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <h2 id="inboxTitle">Demo inbox</h2>
+      <p class="small muted">Every email this preview would have sent.</p>
+    </div>
+    <button type="button" class="icon-btn" id="inboxClose" aria-label="Close inbox"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-time">
+    <p>Demo date <strong id="demoDate"></strong> <span class="chip" id="demoOffset" hidden></span></p>
+    <div class="row">
+      <button type="button" class="btn btn-secondary btn-sm" data-skip="1">+1 day</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-skip="7">+7 days</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-skip="30">+30 days</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-skip="reset">Reset demo</button>
+    </div>
+  </div>
+  <ul class="inbox-list" id="inboxList"></ul>
+</aside>
 
-<!-- Recipient card template -->
 <template id="recipientTpl">
   <div class="recipient">
     <div class="rec-head">
@@ -392,13 +864,15 @@
       <button type="button" class="btn btn-ghost btn-sm" data-act="remove">Remove</button>
     </div>
     <div class="rec-grid">
-      <div class="field"><label data-for="name">Name</label><input type="text" data-f="name" maxlength="80" autocomplete="off" placeholder="e.g. Sara Raza"></div>
-      <div class="field"><label data-for="email">Email</label><input type="email" data-f="email" maxlength="120" autocomplete="off" placeholder="sara@example.com"></div>
+      <div class="field"><label data-for="name">Name</label><input type="text" data-f="name" maxlength="80" autocomplete="off" placeholder="Sara Raza"></div>
+      <div class="field"><label data-for="email">Email</label><input type="email" data-f="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="sara@example.com"></div>
       <div class="field"><label data-for="relation">Relation <span class="optional">optional</span></label><input type="text" data-f="relation" maxlength="60" autocomplete="off" placeholder="Wife, son, friend"></div>
     </div>
     <div class="field"><label data-for="note">Private note <span class="optional">optional</span></label><textarea data-f="note" dir="auto" maxlength="1500" rows="3" placeholder="Only this person sees this note."></textarea></div>
   </div>
 </template>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="script.js"></script>
 </body>
