@@ -8,9 +8,17 @@
 (function () {
   'use strict';
 
+  const SUPABASE_URL = 'https://mmomkpujdxcqpjetgpye.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_wvcXBvRQyyTIOn0WRw2CuA_yaQY5ojH';
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
   const CONFIG = {
-    API_URL: '', // e.g. 'https://script.google.com/macros/s/XXXXXXXX/exec'
-    GOOGLE_CLIENT_ID: '', // e.g. '1234567890-abc123.apps.googleusercontent.com' (same value in Code.gs)
+    API_URL: '',
+    GOOGLE_CLIENT_ID: '',
     CHECK_IN_DAYS: 90,
     REMINDER_DAYS: [15, 1],
     MAX_RECIPIENTS: 10,
@@ -21,7 +29,7 @@
   };
 
   const DAY = 86400000;
-  const DEMO = !CONFIG.API_URL;
+  const DEMO = false;
   const DEMO_EMAIL = 'demo@amanah.example';
   const DEMO_PASSWORD = 'amanah-demo';
 
@@ -492,33 +500,379 @@
   function applyState(d) { state.user = d.user; state.will = d.will || null; state.activity = d.activity || []; renderUserChrome(); }
   function clearState() { state.user = null; state.will = null; state.activity = []; renderUserChrome(); }
 
+   async function loadSupabaseState(user) {
+    if (!user) {
+      setToken(null);
+      clearState();
+      return { ok: true };
+    }
+
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    setToken(sessionData.session?.access_token || null);
+
+    const { data: rows, error } = await supabaseClient
+      .from('wills')
+      .select('*, recipients(*)')
+      .eq('user_id', user.id)
+      .in('status', ['active', 'delivered'])
+      .order('created_at', { ascending: false })
+      .limit(1);
+
+    if (error) throw error;
+
+    const row = rows?.[0] || null;
+
+    const will = row ? {
+      id: row.id,
+      status: row.status,
+      message: row.message || '',
+      recipients: (row.recipients || [])
+        .sort((a, b) => (a.position || 0) - (b.position || 0))
+        .map(p => ({
+          name: p.name,
+          email: p.email,
+          relation: p.relation || '',
+          note: p.note || '',
+          sentAt: p.sent_at ? new Date(p.sent_at).getTime() : 0
+        })),
+      createdAt: new Date(row.created_at).getTime(),
+      updatedAt: new Date(row.confirmed_at || row.created_at).getTime(),
+      lastCheckIn: row.last_checkin ? new Date(row.last_checkin).getTime() : 0,
+      deadline: row.deadline ? new Date(row.deadline).getTime() : 0,
+      deliveredAt: row.delivered_at ? new Date(row.delivered_at).getTime() : 0,
+      remindersSent: row.reminders_sent || [],
+      checkInDays: CONFIG.CHECK_IN_DAYS,
+      reminderDays: CONFIG.REMINDER_DAYS
+    } : null;
+
+    const result = {
+      ok: true,
+      user: {
+        name: user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0],
+        email: user.email,
+        timeZone: user.user_metadata?.time_zone || TZ,
+        createdAt: new Date(user.created_at).getTime(),
+        hasPassword: !!user.app_metadata?.providers?.includes('email'),
+        google: user.app_metadata?.providers?.includes('google') || false
+      },
+      will,
+      activity: []
+    };
+
+    applyState(result);
+    return result;
+  }
+
   async function api(action, payload, opts) {
-    const body = Object.assign({ action }, payload || {});
-    if (token && !(opts && opts.noAuth)) body.token = token;
-    let data;
-    if (DEMO) {
-      data = await Demo.call(action, body);
-      updateBadge();
-    } else {
-      let res;
-      try {
-        // A text/plain body keeps this a "simple" request, which Apps Script accepts without a CORS preflight.
-        res = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) });
-      } catch (e) {
-        throw new Error("We couldn't reach the server. Check your internet connection and try again.");
+    const b = payload || {};
+    let result;
+
+    try {
+      switch (action) {
+        case 'signup': {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email: b.email.trim().toLowerCase(),
+            password: b.password,
+            options: {
+              data: {
+                full_name: b.name,
+                time_zone: b.timeZone || TZ
+              },
+              emailRedirectTo: 'https://umar-dev-01.github.io/Legacy_Vault/'
+            }
+          });
+
+          if (error) throw error;
+
+          return {
+            ok: true,
+            needsVerify: true,
+            email: b.email
+          };
+        }
+
+        case 'verify':
+          throw new Error('Please open the confirmation link sent to your email. Then return here and sign in.');
+
+        case 'signin': {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: b.email.trim().toLowerCase(),
+            password: b.password
+          });
+
+          if (error) throw error;
+
+          return await loadSupabaseState(data.user);
+        }
+
+        case 'google': {
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: 'https://umar-dev-01.github.io/Legacy_Vault/'
+            }
+          });
+
+          if (error) throw error;
+          return { ok: true };
+        }
+
+        case 'me': {
+          const { data, error } = await supabaseClient.auth.getUser();
+          if (error) throw error;
+          return await loadSupabaseState(data.user);
+        }
+
+        case 'forgot': {
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(
+            b.email.trim().toLowerCase(),
+            {
+              redirectTo: 'https://umar-dev-01.github.io/Legacy_Vault/'
+            }
+          );
+
+          if (error) throw error;
+          return { ok: true };
+        }
+
+        case 'reset': {
+          const { error } = await supabaseClient.auth.updateUser({
+            password: b.password
+          });
+
+          if (error) throw error;
+
+          const { data } = await supabaseClient.auth.getUser();
+          return await loadSupabaseState(data.user);
+        }
+
+        case 'resend': {
+          const { error } = await supabaseClient.auth.resend({
+            type: 'signup',
+            email: b.email.trim().toLowerCase()
+          });
+
+          if (error) throw error;
+          return { ok: true };
+        }
+
+        case 'saveWill': {
+          const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+          if (authError || !authData.user) {
+            throw new Error('Please sign in again.');
+          }
+
+          const user = authData.user;
+          const { data: existing, error: findError } = await supabaseClient
+            .from('wills')
+            .select('id')
+            .eq('user_id', user.id)
+            .eq('status', 'active')
+            .maybeSingle();
+
+          if (findError) throw findError;
+
+          const timestamp = new Date().toISOString();
+          const willData = {
+            user_id: user.id,
+            owner_name: user.user_metadata?.full_name || user.email.split('@')[0],
+            owner_email: user.email,
+            message: b.message,
+            time_zone: TZ,
+            status: 'active',
+            confirmed_at: timestamp,
+            last_checkin: timestamp,
+            deadline: new Date(Date.now() + CONFIG.CHECK_IN_DAYS * DAY).toISOString(),
+            reminders_sent: [],
+            delivered_at: null
+          };
+
+          let savedWill;
+
+          if (existing) {
+            const { data, error } = await supabaseClient
+              .from('wills')
+              .update(willData)
+              .eq('id', existing.id)
+              .select()
+              .single();
+
+            if (error) throw error;
+            savedWill = data;
+          } else {
+            if (!b.agreed) {
+              throw new Error('Please confirm that you understand how delivery works.');
+            }
+
+            const { data, error } = await supabaseClient
+              .from('wills')
+              .insert(willData)
+              .select()
+              .single();
+
+            if (error) throw error;
+            savedWill = data;
+          }
+
+          await supabaseClient
+            .from('recipients')
+            .delete()
+            .eq('will_id', savedWill.id);
+
+          const recipientRows = (b.recipients || []).map((p, i) => ({
+            will_id: savedWill.id,
+            name: p.name,
+            email: p.email,
+            relation: p.relation || '',
+            note: p.note || '',
+            position: i
+          }));
+
+          const { error: recipientError } = await supabaseClient
+            .from('recipients')
+            .insert(recipientRows);
+
+          if (recipientError) throw recipientError;
+
+          return await loadSupabaseState(user);
+        }
+
+        case 'checkin': {
+          const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+          if (authError || !authData.user) throw new Error('Please sign in again.');
+
+          const timestamp = new Date().toISOString();
+
+          const { data: willRow, error: findError } = await supabaseClient
+            .from('wills')
+            .select('id')
+            .eq('user_id', authData.user.id)
+            .eq('status', 'active')
+            .maybeSingle();
+
+          if (findError) throw findError;
+          if (!willRow) throw new Error('There is no active will to check in for.');
+
+          const { error } = await supabaseClient
+            .from('wills')
+            .update({
+              last_checkin: timestamp,
+              deadline: new Date(Date.now() + CONFIG.CHECK_IN_DAYS * DAY).toISOString(),
+              reminders_sent: [],
+              confirmed_at: timestamp
+            })
+            .eq('id', willRow.id);
+
+          if (error) throw error;
+          return await loadSupabaseState(authData.user);
+        }
+
+        case 'deleteWill': {
+          const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+          if (authError || !authData.user) throw new Error('Please sign in again.');
+
+          const { error } = await supabaseClient
+            .from('wills')
+            .update({
+              status: 'deleted',
+              message: '',
+              deadline: null
+            })
+            .eq('user_id', authData.user.id)
+            .eq('status', 'active');
+
+          if (error) throw error;
+          return await loadSupabaseState(authData.user);
+        }
+
+        case 'updateProfile': {
+          const { error } = await supabaseClient.auth.updateUser({
+            data: {
+              full_name: b.name,
+              time_zone: b.timeZone || TZ
+            }
+          });
+
+          if (error) throw error;
+
+          const { data: authData } = await supabaseClient.auth.getUser();
+
+          await supabaseClient
+            .from('wills')
+            .update({
+              owner_name: b.name,
+              time_zone: b.timeZone || TZ
+            })
+            .eq('user_id', authData.user.id)
+            .eq('status', 'active');
+
+          return await loadSupabaseState(authData.user);
+        }
+
+        case 'changePassword': {
+          const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+          if (authError || !authData.user) throw new Error('Please sign in again.');
+
+          if (b.current) {
+            const { error: checkError } =
+              await supabaseClient.auth.signInWithPassword({
+                email: authData.user.email,
+                password: b.current
+              });
+
+            if (checkError) throw new Error('Your current password is incorrect.');
+          }
+
+          const { error } = await supabaseClient.auth.updateUser({
+            password: b.password
+          });
+
+          if (error) throw error;
+          return await loadSupabaseState(authData.user);
+        }
+
+        case 'signout': {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) throw error;
+          setToken(null);
+          clearState();
+          return { ok: true };
+        }
+
+        case 'signoutAll': {
+          const { error } = await supabaseClient.auth.signOut({ scope: 'global' });
+          if (error) throw error;
+          setToken(null);
+          clearState();
+          return { ok: true };
+        }
+
+        case 'checkinLink':
+          throw new Error('Email check-in links need a secure server function before they can be enabled.');
+
+        case 'deleteAccount':
+          throw new Error('Account deletion needs a secure server function before it can be enabled.');
+
+        default:
+          throw new Error('This feature is not connected yet: ' + action);
       }
-      try { data = await res.json(); } catch (e) { throw new Error('The server sent an unexpected reply. Please try again in a minute.'); }
+    } catch (error) {
+      const message = error?.message || 'Something went wrong. Please try again.';
+      const e = new Error(message);
+      if (message.toLowerCase().includes('session') ||
+          message.toLowerCase().includes('jwt')) {
+        e.code = 'auth';
+      }
+      throw e;
     }
-    if (!data || !data.ok) {
-      const err = new Error((data && data.error) || 'Something went wrong. Please try again.');
-      err.code = (data && data.code) || '';
-      if (err.code === 'auth' && token) handleAuthLost(err.message);
-      throw err;
-    }
-    if (!DEMO && data.serverTime) clockSkew = data.serverTime - Date.now();
-    if (data.token) setToken(data.token);
-    if (data.user) applyState(data);
-    return data;
   }
 
   function handleAuthLost(msg) {
@@ -719,17 +1073,37 @@
     if (p === 'forgot' && !$('#fgEmail').value) $('#fgEmail').value = pending.email || $('#siEmail').value;
     requestAnimationFrame(renderGoogleButtons);
   }
-  function showStep(step) {
-    authStep = step;
-    setAuthPanel(step);
-    clearFormError($(step === 'verify' ? '#verifyForm' : '#resetForm'));
-    $(step === 'verify' ? '#verifyCode' : '#resetCode').value = '';
-    startCooldown();
-    const h = $(`[data-panel="${step}"] h1`);
-    if (h) h.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-    if (DEMO) { toast('Preview: your code is in the demo inbox.'); pulseInbox(); }
-  }
+   bindForm('#resetForm', async f => {
+    clearFormError(f);
+
+    const password = $('#rsPassword').value;
+
+    if (password.length < CONFIG.MIN_PASSWORD) {
+      return formError(
+        f,
+        `Use at least ${CONFIG.MIN_PASSWORD} characters for your password.`,
+        $('#rsPassword')
+      );
+    }
+
+    const btn = $('button[type="submit"]', f);
+    setBusy(btn, true);
+
+    try {
+      await api('reset', { password }, { noAuth: true });
+
+      $('#rsPassword').value = '';
+      toast('Your new password is saved.');
+
+      authStep = null;
+      afterAuth();
+
+    } catch (err) {
+      formError(f, err.message);
+    } finally {
+      setBusy(btn, false);
+    }
+  });
   const afterAuth = () => go(pending.after && APP_VIEWS[VIEW[pending.after]] ? pending.after : 'dashboard');
 
   bindForm('#signupForm', async f => {
@@ -855,29 +1229,21 @@
   const GOOGLE_ON = DEMO || !!CONFIG.GOOGLE_CLIENT_ID;
   let googleReady = false;
 
-  function setupGoogle() {
-    if (!GOOGLE_ON) return;
-    $$('[data-oauth]').forEach(el => { el.hidden = false; });
-    if (DEMO) { $$('[data-google-slot]').forEach(el => { el.hidden = true; }); return; }
-    const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.onload = () => {
+ function setupGoogle() {
+  $$('[data-oauth]').forEach(el => {
+    el.hidden = false;
+
+    el.addEventListener('click', async e => {
+      e.preventDefault();
+
       try {
-        window.google.accounts.id.initialize({
-          client_id: CONFIG.GOOGLE_CLIENT_ID,
-          callback: onGoogleCredential,
-          ux_mode: 'popup',
-          auto_select: false,
-          cancel_on_tap_outside: true,
-        });
-        googleReady = true;
-        renderGoogleButtons();
-      } catch (e) { hideGoogle(); }
-    };
-    s.onerror = hideGoogle; // blocked or offline: email sign-in still works
-    document.head.appendChild(s);
-  }
+        await api('google', {}, { noAuth: true });
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+  });
+}
   function hideGoogle() { $$('[data-oauth]').forEach(el => { el.hidden = true; }); }
   function renderGoogleButtons() {
     if (!googleReady) return;
@@ -1584,7 +1950,20 @@
 
     let key = null;
     try { key = new URLSearchParams(location.search).get('checkin'); } catch (e) { key = null; }
-    if (token) { try { await api('me'); } catch (e) { /* handled in api() */ } }
+   try {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  if (data.session && data.session.user) {
+    await loadSupabaseState(data.session.user);
+  } else {
+    setToken(null);
+    clearState();
+  }
+} catch (e) {
+  console.warn('Session restore failed:', e);
+}
     window.addEventListener('hashchange', route);
     if (key) { await handleCheckinKey(key); return; }
     route();
