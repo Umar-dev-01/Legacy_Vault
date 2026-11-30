@@ -773,3 +773,10 @@ dialog::backdrop { background: var(--scrim); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+
+
+/* Hide all footer variants on the shared Sign In / Sign Up screen. */
+body:has(.view[data-view="auth"]:not([hidden])) .site-footer,
+body:has(.view[data-view="auth"]:not([hidden])) .app-footer {
+  display: none !important;
+}
