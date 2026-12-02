@@ -1126,20 +1126,7 @@
     finally { setBusy(btn, false); }
   });
 
-  bindForm('#verifyForm', async f => {
-    clearFormError(f);
-    const code = $('#verifyCode').value.replace(/\D/g, '');
-    if (code.length !== 6) return formError(f, 'Enter the 6-digit code from the email.', $('#verifyCode'));
-    const btn = $('button[type="submit"]', f);
-    setBusy(btn, true);
-    try {
-      await api('verify', { email: pending.email, code }, { noAuth: true });
-      toast('Email confirmed. Welcome to Amanah.');
-      authStep = null;
-      afterAuth();
-    } catch (err) { formError(f, err.message, $('#verifyCode')); }
-    finally { setBusy(btn, false); }
-  });
+  
 
   bindForm('#signinForm', async f => {
     clearFormError(f);
