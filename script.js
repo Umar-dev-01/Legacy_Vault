@@ -1121,7 +1121,8 @@
       await api('signup', { name, email, password, timeZone: TZ }, { noAuth: true });
       pending.email = email;
       $('#suPassword').value = '';
-      showStep('verify');
+      setAuthPanel('signin');
+toast('Please check your email and click the confirmation link.');
     } catch (err) { formError(f, err.message); }
     finally { setBusy(btn, false); }
   });
@@ -1139,7 +1140,12 @@
     try {
       const r = await api('signin', { email, password }, { noAuth: true });
       $('#siPassword').value = '';
-      if (r.needsVerify) { pending.email = r.email || email; showStep('verify'); return; }
+      if (r.needsVerify) {
+  pending.email = r.email || email;
+  setAuthPanel('signin');
+  toast('Please confirm your email using the link sent to your inbox.');
+  return;
+}
       toast(`Welcome back, ${(state.user.name || '').split(/\s+/)[0]}.`);
       afterAuth();
     } catch (err) { formError(f, err.message, $('#siPassword')); }
